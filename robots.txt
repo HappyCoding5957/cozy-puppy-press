@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://happycoding5957.github.io/cozy-puppy-press/sitemap.xml
