@@ -35,8 +35,13 @@
     .cta.outline { background:#fff; color:var(--ink); border:1px solid var(--border); }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:16px; }
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
-    .cover-wrap { width:100%; aspect-ratio:3/4; overflow:hidden; border-radius:10px; background:#f3eadc; margin-bottom:12px; display:flex; align-items:center; justify-content:center; }
+    .cover-wrap { width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:10px; background:#f3eadc; margin-bottom:12px; display:flex; align-items:center; justify-content:center; }
+    .cover-wrap.portrait { aspect-ratio:3/4; }
     .cover-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .club-box { margin:24px 0 8px; background:linear-gradient(135deg,#fff8ec 0%,#eef7f3 100%); border:2px solid var(--teal); border-radius:18px; padding:22px; }
+    .club-form { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center; }
+    .club-form input, .club-form select { padding:11px 14px; border:1px solid var(--border); border-radius:10px; font-size:15px; background:#fff; color:var(--ink); min-width:220px; flex:1; }
+    .club-msg { margin-top:10px; font-size:14px; font-weight:700; color:var(--teal); }
     .badge { display:inline-block; font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:#f4e3cf; color:#8f4615; margin-bottom:6px; letter-spacing:0.2px; }
     .promo { background:#dff3e8; color:#155433; }
     .links-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
@@ -117,12 +122,56 @@
 
       <article class="card">
         <div>
-          <div class="cover-wrap"><img src="assets/p3.jpg" alt="Scam-Smart Smartphone and Digital Safety Guide for Seniors Cover" loading="lazy" /></div>
+          <div class="cover-wrap portrait"><img src="assets/p3.jpg" alt="Scam-Smart Smartphone and Digital Safety Guide for Seniors Cover" loading="lazy" /></div>
           <span class="badge promo">FREE DEC 13-18 (KINDLE)</span>
           <h3>Scam-Smart Senior Safety Guide</h3>
           <p>Plain-English handbook for seniors &amp; caregivers to spot AI voice scams, fake bank texts &amp; phone pop-ups.</p>
         </div>
         <a class="cta sec amz-link" data-asin="B0HTK61PMH" data-us-url="https://www.amazon.com/dp/B0HTK61PMH?maas=maas_adg_5208072C8BDC2827EEC8F26FFDA5F76E_afap_abs&ref_=aa_maas&tag=maas" href="https://www.amazon.com/dp/B0HTK61PMH?maas=maas_adg_5208072C8BDC2827EEC8F26FFDA5F76E_afap_abs&ref_=aa_maas&tag=maas" target="_blank" rel="noopener">Get Free Kindle Copy</a>
+      </article>
+    </section>
+
+    <section class="club-box" id="free-club">
+      <span class="badge promo">WORLDWIDE FREE PRINTABLE CLUB &amp; LAUNCH LIST</span>
+      <h2 style="margin:4px 0 6px;">Get New Free Pages Every Week + Launch Deals</h2>
+      <p style="margin:0;color:var(--muted);">Join families worldwide for fresh printable coloring pages (US Letter &amp; A4), instant digital bundle launch links, and subscriber-only early previews &mdash; zero spam.</p>
+      <form class="club-form" onsubmit="return joinClub(event);">
+        <input type="email" id="club-email" required placeholder="Enter your best email (e.g. name@example.com)" aria-label="Email address" />
+        <select id="club-pack" aria-label="Preferred bundle">
+          <option value="120-Page Cozy Mega Bundle (USD 14.99)">120-Page Cozy Mega Bundle (USD 14.99)</option>
+          <option value="Single 40-Page Printable Pack (USD 7.99)">Single 40-Page Printable Pack (USD 7.99)</option>
+          <option value="Weekly Free Printable Pages Only (USD 0.00)">Weekly Free Printable Pages Only (USD 0.00)</option>
+        </select>
+        <button type="submit" class="cta sec" style="border:none;cursor:pointer;margin:0;">Unlock Free Club &amp; Downloads</button>
+      </form>
+      <div id="club-status" class="club-msg" aria-live="polite"></div>
+    </section>
+
+    <h2>Instant Digital Printable Bundles (Zero Shipping Worldwide)</h2>
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="badge promo">BEST VALUE &bull; 120 PAGES (US LETTER + SQUARE)</span>
+          <h3>Cozy Puppy Press 120-Page Mega Bundle</h3>
+          <p>All 3 full coloring books (Capybara Cozy Days, Capybara Christmas &amp; Cozy Animals) as high-res printable PDFs for tablets, markers, or home printers anywhere in the world &mdash; <strong>USD 14.99</strong>.</p>
+        </div>
+        <a class="cta" href="#free-club" onclick="selectBundle('120-Page Cozy Mega Bundle (USD 14.99)')">Get Mega Bundle Launch Access</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="badge">INSTANT PRINTABLE &bull; 40 PAGES</span>
+          <h3>Capybara Cozy Days (Printable PDF)</h3>
+          <p>40 stress-free scenes formatted in both 8.5&times;8.5&quot; and US Letter (A4-friendly) for instant home printing &mdash; <strong>USD 7.99</strong>.</p>
+        </div>
+        <a class="cta outline" href="#free-club" onclick="selectBundle('Single 40-Page Printable Pack (USD 7.99)')">Notify / Get Printable Access</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="badge">HOLIDAY PRINTABLE &bull; 40 PAGES</span>
+          <h3>Christmas Capybara &amp; Cute Animals Packs</h3>
+          <p>Print tonight for holiday parties, kids&rsquo; quiet time, or cozy family nights with zero shipping delay &mdash; <strong>USD 7.99</strong> each.</p>
+        </div>
+        <a class="cta outline" href="#free-club" onclick="selectBundle('Single 40-Page Printable Pack (USD 7.99)')">Notify / Get Holiday Printables</a>
       </article>
     </section>
 
@@ -215,6 +264,22 @@
         const asin = a.dataset.asin;
         a.href = (cc === 'US' && a.dataset.usUrl) ? a.dataset.usUrl : ('https://www.' + dom + '/dp/' + asin);
       });
+    }
+    function selectBundle(name) {
+      const sel = document.getElementById('club-pack');
+      if (sel) sel.value = name;
+      const email = document.getElementById('club-email');
+      if (email) email.focus();
+    }
+    function joinClub(e) {
+      e.preventDefault();
+      const email = (document.getElementById('club-email').value || '').trim();
+      const pack = document.getElementById('club-pack').value;
+      if (!email) return false;
+      try { localStorage.setItem('cpp_club_member', JSON.stringify({ email, pack, ts: new Date().toISOString() })); } catch (_) {}
+      const st = document.getElementById('club-status');
+      st.innerHTML = 'Saved for <strong>' + email.replace(/[<>&]/g, '') + '</strong> (' + pack + ') &mdash; grab your free PDFs above right now! Prefer instant checkout link by email? <a href="mailto:cozypuppypress@gmail.com?subject=' + encodeURIComponent('Cozy Puppy Press Club: ' + pack) + '&body=' + encodeURIComponent('Please send me the instant bundle link & weekly free pages for: ' + email) + '">Send 1-click request</a>.';
+      return false;
     }
     setStore(detectCountry());
   </script>
