@@ -132,19 +132,13 @@
     </section>
 
     <section class="club-box" id="free-club">
-      <span class="badge promo">WORLDWIDE FREE PRINTABLE CLUB &amp; LAUNCH LIST</span>
-      <h2 style="margin:4px 0 6px;">Get New Free Pages Every Week + Launch Deals</h2>
-      <p style="margin:0;color:var(--muted);">Join families worldwide for fresh printable coloring pages (US Letter &amp; A4), instant digital bundle launch links, and subscriber-only early previews &mdash; zero spam.</p>
-      <form class="club-form" onsubmit="return joinClub(event);">
-        <input type="email" id="club-email" required placeholder="Enter your best email (e.g. name@example.com)" aria-label="Email address" />
-        <select id="club-pack" aria-label="Preferred bundle">
-          <option value="120-Page Cozy Mega Bundle (USD 9.99)">120-Page Cozy Mega Bundle (USD 9.99)</option>
-          <option value="Single 40-Page Printable Pack (USD 4.99)">Single 40-Page Printable Pack (USD 4.99)</option>
-          <option value="Weekly Free Printable Pages Only (USD 0.00)">Weekly Free Printable Pages Only (USD 0.00)</option>
-        </select>
-        <button type="submit" class="cta sec" style="border:none;cursor:pointer;margin:0;">Unlock Free Club &amp; Downloads</button>
-      </form>
-      <div id="club-status" class="club-msg" aria-live="polite"></div>
+      <span class="badge promo">WORLDWIDE FREE PRINTABLE CLUB &amp; INSTANT DELIVERY</span>
+      <h2 style="margin:4px 0 6px;">Get 3 Free Printable Capybara Pages + Color Test Sheet (USD 0+)</h2>
+      <p style="margin:0 0 12px;color:var(--muted);">Try 3 full-size 300 DPI pages tonight on your home printer before grabbing the full bundle. Enter USD 0 (or any tip) on Gumroad for automatic email delivery &amp; weekly free printables.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="cta sec" style="margin:0;" href="https://happylabs4.gumroad.com/l/msfhef" target="_blank" rel="noopener">Get Free 3-Page Pack via Gumroad (USD 0+) &rarr;</a>
+        <a class="cta outline" style="margin:0;" href="Capybara_Cozy_Days_3_Free_Printable_Pages.pdf" download>Instant Direct PDF Preview</a>
+      </div>
     </section>
 
     <h2>Instant Digital Printable Bundles (Zero Shipping Worldwide)</h2>
@@ -163,15 +157,23 @@
           <h3>Capybara Cozy Days (Printable PDF)</h3>
           <p>40 stress-free scenes formatted in both 8.5&times;8.5&quot; and US Letter (A4-friendly) for instant home printing &mdash; <strong>USD 4.99</strong>.</p>
         </div>
-        <a class="cta outline" href="#free-club" onclick="selectBundle('Single 40-Page Printable Pack (USD 4.99)')">Notify / Get Printable Access</a>
+        <a class="cta outline" href="https://happylabs4.gumroad.com/l/msznlc" target="_blank" rel="noopener">Buy Book 1 Printable PDF (USD 4.99) &rarr;</a>
       </article>
       <article class="card">
         <div>
           <span class="badge">HOLIDAY PRINTABLE &bull; 40 PAGES</span>
-          <h3>Christmas Capybara &amp; Cute Animals Packs</h3>
-          <p>Print tonight for holiday parties, kids&rsquo; quiet time, or cozy family nights with zero shipping delay &mdash; <strong>USD 4.99</strong> each.</p>
+          <h3>Capybara Christmas &amp; Cozy Friends (Printable PDF)</h3>
+          <p>Print tonight for Christmas parties, quiet family nights, and stocking-stuffer activities with zero shipping delay &mdash; <strong>USD 4.99</strong>.</p>
         </div>
-        <a class="cta outline" href="#free-club" onclick="selectBundle('Single 40-Page Printable Pack (USD 4.99)')">Notify / Get Holiday Printables</a>
+        <a class="cta outline" href="https://happylabs4.gumroad.com/l/ascroe" target="_blank" rel="noopener">Buy Book 2 Printable PDF (USD 4.99) &rarr;</a>
+      </article>
+      <article class="card">
+        <div>
+          <span class="badge">WINTER PRINTABLE &bull; 40 PAGES</span>
+          <h3>Cozy Christmas Cute Animals (Printable PDF)</h3>
+          <p>40 adorable winter animals by the fireplace, cocoa mugs, snow scenes &amp; holiday sweaters ready to print tonight &mdash; <strong>USD 4.99</strong>.</p>
+        </div>
+        <a class="cta outline" href="https://happylabs4.gumroad.com/l/yrlbkr" target="_blank" rel="noopener">Buy Book 3 Printable PDF (USD 4.99) &rarr;</a>
       </article>
     </section>
 
@@ -264,22 +266,6 @@
         const asin = a.dataset.asin;
         a.href = (cc === 'US' && a.dataset.usUrl) ? a.dataset.usUrl : ('https://www.' + dom + '/dp/' + asin);
       });
-    }
-    function selectBundle(name) {
-      const sel = document.getElementById('club-pack');
-      if (sel) sel.value = name;
-      const email = document.getElementById('club-email');
-      if (email) email.focus();
-    }
-    function joinClub(e) {
-      e.preventDefault();
-      const email = (document.getElementById('club-email').value || '').trim();
-      const pack = document.getElementById('club-pack').value;
-      if (!email) return false;
-      try { localStorage.setItem('cpp_club_member', JSON.stringify({ email, pack, ts: new Date().toISOString() })); } catch (_) {}
-      const st = document.getElementById('club-status');
-      st.innerHTML = 'Saved for <strong>' + email.replace(/[<>&]/g, '') + '</strong> (' + pack + ') &mdash; grab your free PDFs above right now! Prefer instant checkout link by email? <a href="mailto:cozypuppypress@gmail.com?subject=' + encodeURIComponent('Cozy Puppy Press Club: ' + pack) + '&body=' + encodeURIComponent('Please send me the instant bundle link & weekly free pages for: ' + email) + '">Send 1-click request</a>.';
-      return false;
     }
     setStore(detectCountry());
   </script>
